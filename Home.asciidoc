@@ -1,0 +1,27 @@
+Теперь, рассмотрим пример кода для взаимодействия с Python-библиотекой (все, что она делает описано в комментариях):
+
+from rocketchat.api import RocketChatAPI
+from datetime import datetime, timedelta
+
+username = 'Имя пользователя бота'
+password = 'Пароль бота'
+chanel = 'Имя чата'
+
+# Подключаемся к API
+api = RocketChatAPI(settings={'username': username, 'password': password,
+                                  'domain': 'URL-подключения к чату'})
+
+# Отправляем в чат 50 сообщений
+room_id = api.get_private_room_id(chanel)
+for iterator in range(1,50):
+    print (api.send_message('message - '+str (iterator),room_id))
+
+#Получаем историю чата за последние 24-е часа
+id = 1
+for message in api.get_private_room_history(room_id, oldest=datetime.now()- timedelta(hours=24), message_count = 200)['messages']:
+    id = id + 1
+    # Удаляем сообщение в чате
+    api.delete_private_room_message(room_id,message['_id'])
+    print (str(id) + ' : ' + str(message))
+
+И после такого длинного вступительного слова, я продемонстрирую две утилиты которые активно использую в своих продакшн-проектах для реализации функционала оперативных оповещений.
